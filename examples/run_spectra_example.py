@@ -1,8 +1,8 @@
 """Reconstruct the contributed three-component TRES/TRANES example.
 
 Run from the project folder: python examples/run_spectra_example.py
-The steady-state values belong to this fitted table only, not the separate
-51-wavelength measured-decay example. No fitting is performed by this script.
+The steady-state values come from the same experiment as the fitted amplitudes.
+This example reconstructs spectra from that table of fitted values.
 """
 from pathlib import Path
 import sys

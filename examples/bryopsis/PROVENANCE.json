@@ -1,0 +1,46 @@
+{
+  "dataset": "Bryopsis corticulans LHCII time-resolved fluorescence",
+  "dataset_author": "Petar H. Lambrev",
+  "dataset_year": 2021,
+  "dataset_version": 1,
+  "dataset_doi": "10.17632/z57sv28ndg.1",
+  "license": "CC BY 4.0",
+  "article_doi": "10.1016/j.bbabio.2020.148191",
+  "time_unit": "ns",
+  "n_bins": 2104,
+  "bin_width_ns": 0.004000000189989805,
+  "wavelengths_nm": [
+    664,
+    672,
+    680,
+    688,
+    696,
+    704,
+    712,
+    720,
+    728,
+    736,
+    744
+  ],
+  "single_wavelength_nm": 680,
+  "decay_total_counts": 29243860,
+  "irf_total_counts": 601856,
+  "max_timestamp_difference_from_mat_ns": 7.105427357601002e-15,
+  "author_global_lifetimes_ns": [
+    0.11965482451382639,
+    1.2174481440532676,
+    4.482614557432106
+  ],
+  "changes": "Relabelled columns in attached ASCII exports and selected the 680 nm column for single fitting. Original photon counts preserved. No rebinning, smoothing, or normalization.",
+  "source_sha256": {
+    "data_TRF.mat": "71c20a3a1c6a817fd24d3e6d9788c1d84430e25067a688130ace435fa611435a",
+    "data_TRF_DAS.mat": "d1e78ed31e757804c542149a9704ee78d7671bf2378e6713bc9e62b4ffe10619",
+    "decay_byropsis.dat": "b7ad19fc69e778b2062eec761c07941d23fe0e49d972fc8647f0f807dd7e2ca1",
+    "IRF_byropsis.dat": "4f858c3332787b444a574d1e162803db17c6f9e37d0cf5efa35654a37c07a81a"
+  },
+  "output_sha256": {
+    "bryopsis_global.csv": "758622ea35daef00c31a9ed02809bcbc0d8ed7f9e3433a9b2c967cc4eed8afac",
+    "bryopsis_irf.csv": "beb2c45244c2885678f8a77b0c884be7b921c58fc9097952abb1389a8db6f5be",
+    "bryopsis_single_680nm.csv": "a59033eced6397d89ee268b2b920fa83e4143551596fc1dc962539967a6f24f6"
+  }
+}

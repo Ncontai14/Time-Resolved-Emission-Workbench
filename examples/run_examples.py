@@ -1,4 +1,4 @@
-"""Reproduce the bundled single-decay, synthetic and measured global fits.
+"""Reproduce the bundled Bryopsis and synthetic global fits.
 
 Run from the project folder: python examples/run_examples.py
 """
@@ -16,22 +16,23 @@ from tcspc.io import load_decay, load_tres
 
 def main():
     examples = ROOT / "examples"
+    bryopsis = examples / "bryopsis"
     out = ROOT / "example_results"
-    data = load_decay(examples / "Decay.dat")
-    irf = load_decay(examples / "IRF.dat")
+    bryopsis_config = FitConfig(n_components=3, initial_lifetimes=(0.15, 0.9, 3.5),
+                                irf_background=0.32653061224489793,
+                                irf_start=0.16, irf_end=1.5,
+                                fit_shift=True, shift_bounds=(-0.08, 0.08))
+    data = load_decay(bryopsis / "bryopsis_single_680nm.csv")
+    irf = load_decay(bryopsis / "bryopsis_irf.csv")
     single = fit_decay(data.time_ns, data.counts, irf=irf.counts,
-                       irf_time=irf.time_ns,
-                       config=FitConfig(irf_background=1.4, irf_start=3.8,
-                                        irf_end=8, fit_shift=True))
-    single.export(out / "single_decay")
-    summaries = {"single_decay": single.lifetimes.tolist()}
+                       irf_time=irf.time_ns, config=bryopsis_config)
+    single.export(out / "bryopsis_single_680nm")
+    summaries = {"bryopsis_single_680nm": single.lifetimes.tolist()}
     for label, data_name, irf_name, config in [
         ("synthetic_global", "synthetic_TRES.csv", "synthetic_IRF.csv",
          FitConfig(n_components=2, initial_lifetimes=(0.7, 3.3))),
-        ("measured_global", "measured_TRES.csv", "measured_IRF.csv",
-         FitConfig(n_components=2, initial_lifetimes=(2.5, 4.0),
-                   irf_background=0.38, irf_start=3.2, irf_end=6.5,
-                   fit_shift=True, shift_bounds=(-0.5, 0.5))),
+        ("bryopsis_global", "bryopsis/bryopsis_global.csv", "bryopsis/bryopsis_irf.csv",
+         bryopsis_config),
     ]:
         data = load_tres(examples / data_name)
         irf = load_decay(examples / irf_name)
